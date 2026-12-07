@@ -1,0 +1,101 @@
+{
+  "status": "PHASE_2_COMPLETE",
+  "W48": {
+    "best_val_loss": 0.00014393792463741634,
+    "best_val_epoch": 50,
+    "tau_p99_10002": 0.002361510298214852,
+    "tau_p99_10003": 0.00511969430837771,
+    "false_episodes_yr_10002": 4.999946526923694,
+    "event_recall_10002": 0.8461538461538461,
+    "median_lead_time_peak_10002_h": 13.0
+  },
+  "W24_full": {
+    "best_val_loss": 7.870859130387868e-05,
+    "best_val_epoch": 50,
+    "tau_p99_10002": 0.0010941597959026794,
+    "event_recall_10002": 0.9230769230769231,
+    "median_lead_time_peak_10002_h": 20.5
+  },
+  "ablations": [
+    {
+      "Model": "HALO (W=48, Main)",
+      "Best_Val_Loss": 0.00014393792463741634,
+      "Best_Val_Epoch": 50,
+      "AUROC_Spike": 0.9999999999999999,
+      "AUROC_RapidRise": 0.9999999999999999,
+      "AUROC_LevelShift": 1.0,
+      "AUROC_Flatline": 0.6659332635390988,
+      "AUROC_FlatHigh": 0.9449165908495085,
+      "Mean_AUROC_Headline": 1.0,
+      "Mean_AUROC_Hard": 0.8054249271943037,
+      "Event_Recall": 0.8461538461538461,
+      "Event_Detected_Count": 22,
+      "Total_Events": 26,
+      "Median_Lead_Time_Peak_h": 13.0
+    },
+    {
+      "Model": "W=24_full (Window Ablation)",
+      "Best_Val_Loss": 7.870859130387868e-05,
+      "Best_Val_Epoch": 50,
+      "AUROC_Spike": 1.0,
+      "AUROC_RapidRise": 1.0,
+      "AUROC_LevelShift": 0.9851238630049184,
+      "AUROC_Flatline": 0.743762571951516,
+      "AUROC_FlatHigh": 0.9813505964448032,
+      "Mean_AUROC_Headline": 0.9950412876683061,
+      "Mean_AUROC_Hard": 0.8625565841981595,
+      "Event_Recall": 0.9230769230769231,
+      "Event_Detected_Count": 24,
+      "Total_Events": 26,
+      "Median_Lead_Time_Peak_h": 20.5
+    },
+    {
+      "Model": "Level-Only (Channel Ablation)",
+      "Best_Val_Loss": 0.0003175669545931458,
+      "Best_Val_Epoch": 50,
+      "AUROC_Spike": 1.0,
+      "AUROC_RapidRise": 1.0,
+      "AUROC_LevelShift": 0.9999308871787524,
+      "AUROC_Flatline": 0.4749469052671853,
+      "AUROC_FlatHigh": 0.7719069202229155,
+      "Mean_AUROC_Headline": 0.9999769623929176,
+      "Mean_AUROC_Hard": 0.6234269127450505,
+      "Event_Recall": 0.8461538461538461,
+      "Event_Detected_Count": 22,
+      "Total_Events": 26,
+      "Median_Lead_Time_Peak_h": 18.0
+    },
+    {
+      "Model": "Latent-16 (Capacity Ablation)",
+      "Best_Val_Loss": 0.00021037829677574612,
+      "Best_Val_Epoch": 48,
+      "AUROC_Spike": 1.0,
+      "AUROC_RapidRise": 1.0,
+      "AUROC_LevelShift": 1.0,
+      "AUROC_Flatline": 0.6497457722593759,
+      "AUROC_FlatHigh": 0.941469852419835,
+      "Mean_AUROC_Headline": 1.0,
+      "Mean_AUROC_Hard": 0.7956078123396055,
+      "Event_Recall": 0.8461538461538461,
+      "Event_Detected_Count": 22,
+      "Total_Events": 26,
+      "Median_Lead_Time_Peak_h": 15.5
+    },
+    {
+      "Model": "Latent-64 (Capacity Ablation)",
+      "Best_Val_Loss": 0.00012073090907284951,
+      "Best_Val_Epoch": 50,
+      "AUROC_Spike": 1.0,
+      "AUROC_RapidRise": 1.0,
+      "AUROC_LevelShift": 1.0,
+      "AUROC_Flatline": 0.6784930227093291,
+      "AUROC_FlatHigh": 0.9495762630857604,
+      "Mean_AUROC_Headline": 1.0,
+      "Mean_AUROC_Hard": 0.8140346428975447,
+      "Event_Recall": 0.8846153846153846,
+      "Event_Detected_Count": 23,
+      "Total_Events": 26,
+      "Median_Lead_Time_Peak_h": 15.0
+    }
+  ]
+}

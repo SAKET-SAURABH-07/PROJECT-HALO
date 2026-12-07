@@ -1,0 +1,6 @@
+Regime,Windows,Events,Pooled_AUROC,Pooled_AUPRC,Macro_AUROC,Macro_AUPRC,Pooled_Recall_Pct,Pooled_FAR_Pct,Macro_Recall_Pct,Macro_FAR_Pct
+"Mode A: True Zero-Shot (Full Record, CAMELS tau=0.0023615)",116067,3231,0.8891,0.445,0.9282,0.4682,67.53,10.29,67.13,10.28
+Mode A: frozen weights + scaler; threshold calibrated locally (Full Record),116067,3231,0.8891,0.445,0.9282,0.4682,38.22,1.0,39.88,1.0
+"Mode A: True Zero-Shot (2025 Test Slice, CAMELS tau=0.0023615)",21550,1546,0.898,0.6434,0.9395,0.7367,70.31,8.84,69.63,8.84
+Mode A: frozen weights + scaler; threshold calibrated locally (2025 Test Slice),21550,1546,0.898,0.6434,0.9395,0.7367,38.62,0.62,39.38,0.62
+"Mode B: Fine-Tuned (2025 Test Slice, 2024 Val Recalibrated p99)",21550,1546,0.9539,0.7641,0.9783,0.8268,64.62,1.02,66.19,1.02

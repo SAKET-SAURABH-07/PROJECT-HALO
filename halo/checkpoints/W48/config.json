@@ -1,0 +1,12 @@
+{
+  "W": 48,
+  "epochs": 50,
+  "batch_size": 128,
+  "lr": 0.001,
+  "min_lr": 1e-05,
+  "patience": 7,
+  "station": 10002,
+  "checkpoint_dir": "F:\\MINOR PROJECT\\halo\\checkpoints\\W48",
+  "log_file": "F:\\MINOR PROJECT\\halo\\reports\\train_W48.log",
+  "resume": false
+}

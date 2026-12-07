@@ -1,0 +1,13 @@
+floor,stations,mode,scope,macro_auroc,macro_auprc,macro_recall,macro_far,n_stations
+0.05m,7_stations,A_true_zs,full,0.9275,0.4698,0.6704,0.1006,7
+0.05m,7_stations,A_true_zs,2025,0.9361,0.7258,0.6945,0.0865,7
+0.05m,7_stations,A_local_tau,full,0.9275,0.4698,0.3989,0.01,7
+0.05m,7_stations,A_local_tau,2025,0.9361,0.7258,0.3859,0.0066,7
+0.05m,7_stations,B_finetune,full,0.9584,0.7923,0.7075,0.011,7
+0.05m,7_stations,B_finetune,2025,0.9783,0.8327,0.6968,0.0114,7
+0.05m,6_stations_exGopi,A_true_zs,full,0.9358,0.5055,0.7467,0.1155,6
+0.05m,6_stations_exGopi,A_true_zs,2025,0.9403,0.7492,0.7657,0.1008,6
+0.05m,6_stations_exGopi,A_local_tau,full,0.9358,0.5055,0.4322,0.01,6
+0.05m,6_stations_exGopi,A_local_tau,2025,0.9403,0.7492,0.4073,0.0076,6
+0.05m,6_stations_exGopi,B_finetune,full,0.9897,0.8884,0.8001,0.0119,6
+0.05m,6_stations_exGopi,B_finetune,2025,0.9887,0.9009,0.7791,0.0133,6

@@ -1,0 +1,13 @@
+Station,Slug,Group,Regime,Total_Windows_2025,Event_Windows_2025,Normal_Windows_2025,AUROC,AUPRC,Local_Tau_p99,Local_Event_Recall_Pct,Local_Normal_FAR_Pct,Local_Alerts,CAMELS_Tau,CAMELS_ZeroShot_Recall_Pct,CAMELS_ZeroShot_Normal_FAR_Pct,CAMELS_ZeroShot_Alerts
+Adityapur,adityapur,Headline,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3076,222,2758,0.9892,0.9246,0.041483,35.59,0.0,79,0.0023615,94.14,5.08,380
+Ghatsila,ghatsila,Headline,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3079,217,2790,0.7615,0.266,0.015008,11.06,1.86,76,0.0023615,64.98,28.57,962
+Muri,muri,Headline,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3079,291,2681,0.9723,0.8422,0.017866,28.18,0.11,85,0.0023615,89.69,7.83,492
+Gopiballavpur,gopiballavpur,Headline,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3079,202,2804,0.9105,0.5856,0.002591,25.74,0.07,63,0.0023615,26.73,0.07,66
+Jamshedpur,jamshedpur,Headline,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3079,174,2833,0.9791,0.8268,0.015817,55.17,0.07,98,0.0023615,94.25,8.47,442
+Jamsholaghat,jamsholaghat,Headline,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3079,219,2788,0.9993,0.9918,0.012953,99.09,2.08,287,0.0023615,100.0,11.76,567
+Rajghat,rajghat,Headline,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3079,221,2785,0.9644,0.72,0.000757,20.81,0.14,64,0.0023615,17.65,0.07,53
+Govindpur (NH5 Road Bridge),govindpur_nh5_road_bridge,Tidal,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3079,0,3079,,,0.102325,,0.03,1,0.0023615,,63.88,1967
+Balimundali,balimundali,Additional,Mode A (2025 slice),0,0,0,,,0.004718,,,0,0.0023615,,,0
+Fekoghat,fekoghat,Additional,Mode A (2025 slice),0,0,0,,,0.007997,,,0,0.0023615,,,0
+Karkari Road Bridge,karkari_road_bridge,Additional,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,3079,0,3077,,,0.001483,,3.57,112,0.0023615,,3.05,96
+Mathani Road Bridge,mathani_road_bridge,Additional,Mode A (2025 slice): frozen weights + scaler; threshold calibrated locally,785,110,670,0.5576,0.2643,0.00138,22.73,3.28,48,0.0023615,14.55,0.9,23

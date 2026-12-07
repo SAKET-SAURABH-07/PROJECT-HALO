@@ -1,0 +1,66 @@
+HEADLINE TABLE — mad_floor=0.15 m (PRIMARY)
+======================================================================
+
+
+--- 2025 ---
+floor       station        mode scope      tau    auroc    auprc   recall      far  n_windows  n_events
+0.15m     Adityapur   A_true_zs  2025 0.002361 0.989155 0.924560 0.941441 0.050761       3076       222
+0.15m     Adityapur A_local_tau  2025 0.041483 0.989155 0.924560 0.355856 0.000000       3076       222
+0.15m     Adityapur  B_finetune  2025 0.018270 0.997432 0.969730 0.725225 0.001088       3076       222
+0.15m      Ghatsila   A_true_zs  2025 0.002361 0.761460 0.265990 0.649770 0.285663       3079       217
+0.15m      Ghatsila A_local_tau  2025 0.015008 0.761460 0.265990 0.110599 0.018638       3079       217
+0.15m      Ghatsila  B_finetune  2025 0.022183 0.969716 0.823678 0.705069 0.021864       3079       217
+0.15m          Muri   A_true_zs  2025 0.002361 0.972273 0.842159 0.896907 0.078329       3079       291
+0.15m          Muri A_local_tau  2025 0.017866 0.972273 0.842159 0.281787 0.001119       3079       291
+0.15m          Muri  B_finetune  2025 0.139247 0.975256 0.837423 0.292096 0.000000       3079       291
+0.15m Gopiballavpur   A_true_zs  2025 0.002361 0.910519 0.585607 0.267327 0.000713       3079       202
+0.15m Gopiballavpur A_local_tau  2025 0.002591 0.910519 0.585607 0.257426 0.000713       3079       202
+0.15m Gopiballavpur  B_finetune  2025 0.082200 0.921909 0.444850 0.212871 0.000000       3079       202
+0.15m    Jamshedpur   A_true_zs  2025 0.002361 0.979061 0.826848 0.942529 0.084716       3079       174
+0.15m    Jamshedpur A_local_tau  2025 0.015817 0.979061 0.826848 0.551724 0.000706       3079       174
+0.15m    Jamshedpur  B_finetune  2025 0.016474 0.993705 0.928640 0.793103 0.005295       3079       174
+0.15m  Jamsholaghat   A_true_zs  2025 0.002361 0.999275 0.991795 1.000000 0.117647       3079       219
+0.15m  Jamsholaghat A_local_tau  2025 0.012953 0.999275 0.991795 0.990868 0.020803       3079       219
+0.15m  Jamsholaghat  B_finetune  2025 0.005748 0.999066 0.989467 1.000000 0.041607       3079       219
+0.15m       Rajghat   A_true_zs  2025 0.002361 0.964422 0.720015 0.176471 0.000718       3079       221
+0.15m       Rajghat A_local_tau  2025 0.000757 0.964422 0.720015 0.208145 0.001436       3079       221
+0.15m       Rajghat  B_finetune  2025 0.000620 0.990673 0.794219 0.904977 0.001436       3079       221
+
+--- FULL ---
+floor       station        mode scope      tau    auroc    auprc   recall      far  n_windows  n_events
+0.15m     Adityapur   A_true_zs  full 0.002361 0.954152 0.560405 0.898420 0.137968      17325       443
+0.15m     Adityapur A_local_tau  full 0.041483 0.954152 0.560405 0.465011 0.010051      17325       443
+0.15m     Adityapur  B_finetune  full 0.018270 0.994599 0.922763 0.775920 0.006092       6493       299
+0.15m      Ghatsila   A_true_zs  full 0.002361 0.808183 0.098311 0.593897 0.192263      16803       426
+0.15m      Ghatsila A_local_tau  full 0.015008 0.808183 0.098311 0.065728 0.010041      16803       426
+0.15m      Ghatsila  B_finetune  full 0.022183 0.973549 0.806059 0.696246 0.016074       5926       293
+0.15m          Muri   A_true_zs  full 0.002361 0.932482 0.325859 0.919614 0.180052      16750       622
+0.15m          Muri A_local_tau  full 0.017866 0.932482 0.325859 0.244373 0.010062      16750       622
+0.15m          Muri  B_finetune  full 0.139247 0.977810 0.785705 0.412698 0.005169       5926       378
+0.15m Gopiballavpur   A_true_zs  full 0.002361 0.877730 0.255596 0.212406 0.011372      16290       532
+0.15m Gopiballavpur A_local_tau  full 0.002591 0.877730 0.255596 0.199248 0.010022      16290       532
+0.15m Gopiballavpur  B_finetune  full 0.082200 0.791115 0.230741 0.159259 0.005547       6496       270
+0.15m    Jamshedpur   A_true_zs  full 0.002361 0.982408 0.786713 0.974874 0.132196      15898       398
+0.15m    Jamshedpur A_local_tau  full 0.015817 0.982408 0.786713 0.701005 0.010029      15898       398
+0.15m    Jamshedpur  B_finetune  full 0.016474 0.993245 0.923830 0.848980 0.007634       5974       245
+0.15m  Jamsholaghat   A_true_zs  full 0.002361 0.999315 0.979860 1.000000 0.056503      15571       419
+0.15m  Jamsholaghat A_local_tau  full 0.012953 0.999315 0.979860 0.985680 0.010061      15571       419
+0.15m  Jamsholaghat  B_finetune  full 0.005748 0.999250 0.987253 1.000000 0.026012       5926       294
+0.15m       Rajghat   A_true_zs  full 0.002361 0.943437 0.270419 0.099744 0.008808      17430       391
+0.15m       Rajghat A_local_tau  full 0.000757 0.943437 0.270419 0.130435 0.010049      17430       391
+0.15m       Rajghat  B_finetune  full 0.000620 0.993168 0.814156 0.884615 0.006211       6527       312
+
+--- Aggregate ---
+floor          stations        mode scope  macro_auroc  macro_auprc  macro_recall  macro_far  n_stations
+0.15m        7_stations   A_true_zs  full       0.9282       0.4682        0.6713     0.1027           7
+0.15m        7_stations   A_true_zs  2025       0.9395       0.7367        0.6963     0.0884           7
+0.15m        7_stations A_local_tau  full       0.9282       0.4682        0.3988     0.0100           7
+0.15m        7_stations A_local_tau  2025       0.9395       0.7367        0.3938     0.0062           7
+0.15m        7_stations  B_finetune  full       0.9604       0.7815        0.6825     0.0104           7
+0.15m        7_stations  B_finetune  2025       0.9783       0.8269        0.6619     0.0102           7
+0.15m 6_stations_exGopi   A_true_zs  full       0.9367       0.5036        0.7478     0.1180           6
+0.15m 6_stations_exGopi   A_true_zs  2025       0.9443       0.7619        0.7679     0.1030           6
+0.15m 6_stations_exGopi A_local_tau  full       0.9367       0.5036        0.4320     0.0100           6
+0.15m 6_stations_exGopi A_local_tau  2025       0.9443       0.7619        0.4165     0.0071           6
+0.15m 6_stations_exGopi  B_finetune  full       0.9886       0.8733        0.7697     0.0112           6
+0.15m 6_stations_exGopi  B_finetune  2025       0.9876       0.8905        0.7367     0.0119           6

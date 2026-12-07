@@ -1,0 +1,5 @@
+Station,Train_21_23_Win_Evt,Val_2024_Win_Evt,Test_2025_Win_Evt,Mode_A_Full_AUROC,Mode_B_Test_Months,Exclusion_Reason
+Balimundali,10822 (486 evt),0 (0 evt),0 (0 evt),0.9475,,0 usable windows in 2025 (no continuous hourly data in 2025)
+Fekoghat,10877 (392 evt),0 (0 evt),0 (0 evt),0.9913,,0 usable windows in 2025 (no continuous hourly data in 2025)
+Karkari Road Bridge,7251 (217 evt),2768 (100 evt),3079 (0 evt),0.9124,"6,7,8,9,10,11",0 event windows in 2025 test split (AUROC undefined)
+Mathani Road Bridge,6773 (130 evt),127 (29 evt),785 (110 evt),0.7559,"6,7,8,9,10","Short 2025 test record (only 785 windows / 110 events, limited statistical power)"

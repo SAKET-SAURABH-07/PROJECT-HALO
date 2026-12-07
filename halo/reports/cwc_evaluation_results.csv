@@ -1,0 +1,32 @@
+Station,Group,Mode,Total_Windows,Event_Windows,Normal_Windows,AUROC,AUPRC,Threshold_Value,Threshold_Type,Event_Recall_Pct,Normal_False_Alert_Pct,Total_Alerts,CAMELS_Tau_Recall_Pct,CAMELS_Tau_FPR_Pct,Normal_Median_MSE,Event_Median_MSE
+Adityapur,Headline,Mode A (Zero-Shot),17325,443,16714,0.9542,0.5604,0.041483,Local Normal p99,46.5,1.01,374,89.84,13.8,7.2e-05,0.02838
+Ghatsila,Headline,Mode A (Zero-Shot),16803,426,16233,0.8082,0.0983,0.015008,Local Normal p99,6.57,1.0,191,59.39,19.23,0.000534,0.003683
+Muri,Headline,Mode A (Zero-Shot),16750,622,15901,0.9325,0.3259,0.017866,Local Normal p99,24.44,1.01,312,91.96,18.01,0.000228,0.0087
+Gopiballavpur,Headline,Mode A (Zero-Shot),16290,532,15565,0.8777,0.2556,0.002591,Local Normal p99,19.92,1.0,271,21.24,1.14,7.8e-05,0.000795
+Jamshedpur,Headline,Mode A (Zero-Shot),15898,398,15356,0.9824,0.7867,0.015817,Local Normal p99,70.1,1.0,433,97.49,13.22,0.000179,0.030205
+Jamsholaghat,Headline,Mode A (Zero-Shot),15571,419,15008,0.9993,0.9799,0.012953,Local Normal p99,98.57,1.01,576,100.0,5.65,0.000143,0.442521
+Rajghat,Headline,Mode A (Zero-Shot),17430,391,16917,0.9434,0.2704,0.000757,Local Normal p99,13.04,1.0,236,9.97,0.88,1.7e-05,0.000203
+Govindpur (NH5 Road Bridge),Tidal,Mode A (Zero-Shot),17404,456,16804,0.563,0.0969,0.102325,Local Normal p99,11.18,1.01,220,82.68,72.14,0.009421,0.009052
+Balimundali,Additional,Mode A (Zero-Shot),10822,486,10164,0.9475,0.573,0.004718,Local Normal p99,42.39,1.0,312,69.34,4.11,0.000218,0.003505
+Fekoghat,Additional,Mode A (Zero-Shot),10877,392,10341,0.9913,0.8191,0.007997,Local Normal p99,71.17,1.01,384,94.64,2.56,0.000107,0.026469
+Karkari Road Bridge,Additional,Mode A (Zero-Shot),13098,317,12681,0.9124,0.2434,0.001483,Local Normal p99,30.6,1.0,234,25.24,0.77,9e-06,0.000422
+Mathani Road Bridge,Additional,Mode A (Zero-Shot),7685,269,7363,0.7559,0.1505,0.00138,Local Normal p99,11.15,1.01,110,7.81,0.71,4.4e-05,0.000139
+Adityapur,Headline,Mode B (Fine-Tuned),3076,222,2758,0.9974,0.9697,0.01827,2024 Val Recalibrated p99,72.52,0.11,165,,,0.000209,0.078168
+Ghatsila,Headline,Mode B (Fine-Tuned),3079,217,2790,0.9697,0.8237,0.022183,2024 Val Recalibrated p99,70.51,2.19,219,,,0.001706,0.07396
+Muri,Headline,Mode B (Fine-Tuned),3079,291,2681,0.9753,0.8374,0.139247,2024 Val Recalibrated p99,29.21,0.0,85,,,0.000441,0.027354
+Gopiballavpur,Headline,Mode B (Fine-Tuned),3079,202,2804,0.9219,0.4448,0.0822,2024 Val Recalibrated p99,21.29,0.0,51,,,0.000239,0.006633
+Jamshedpur,Headline,Mode B (Fine-Tuned),3079,174,2833,0.9937,0.9286,0.016474,2024 Val Recalibrated p99,79.31,0.53,162,,,0.000472,0.128393
+Jamsholaghat,Headline,Mode B (Fine-Tuned),3079,219,2788,0.9991,0.9895,0.005748,2024 Val Recalibrated p99,100.0,4.16,351,,,0.000372,0.370904
+Rajghat,Headline,Mode B (Fine-Tuned),3079,221,2785,0.9907,0.7942,0.00062,2024 Val Recalibrated p99,90.5,0.14,232,,,4.1e-05,0.001891
+Govindpur (NH5 Road Bridge),Tidal,Mode B (Fine-Tuned),3079,0,3079,,,0.048043,2024 Val Recalibrated p99,,0.1,3,,,0.002866,
+Balimundali,Additional,Mode B (Fine-Tuned),0,0,0,,,,2024 Val Recalibrated p99,,,0,,,,
+Fekoghat,Additional,Mode B (Fine-Tuned),0,0,0,,,,2024 Val Recalibrated p99,,,0,,,,
+Karkari Road Bridge,Additional,Mode B (Fine-Tuned),3079,0,3077,,,0.003021,2024 Val Recalibrated p99,,3.64,114,,,1.6e-05,
+Mathani Road Bridge,Additional,Mode B (Fine-Tuned),785,110,670,0.6208,0.2875,0.002802,2024 Val Recalibrated p99,22.73,1.79,38,,,0.000197,0.000196
+Baripada,Excluded,excluded: datum issue (93.2% negative gauge heights persist year-over-year),0,0,0,,,,,,,0,,,,
+Chandanpur,Excluded,excluded: datum issue (32.7% negative gauge heights persist even in monsoon),0,0,0,,,,,,,0,,,,
+Jeypore,Excluded,"excluded: datum issue (42.9% negative gauge heights, rising datum offset)",0,0,0,,,,,,,0,,,,
+Chandil Dam,Excluded,excluded: reservoir/dam structure (artificial gate-controlled storage),0,0,0,,,,,,,0,,,,
+Galudih Barrage,Excluded,excluded: reservoir/dam structure (hydraulic barrage control),0,0,0,,,,,,,0,,,,
+Getalsud Reservoir,Excluded,excluded: reservoir/dam structure (artificial reservoir dispatch),0,0,0,,,,,,,0,,,,
+Rd.Bridge D/S of Chandil Dam,Excluded,excluded: reservoir/dam structure (immediate dam tailrace),0,0,0,,,,,,,0,,,,

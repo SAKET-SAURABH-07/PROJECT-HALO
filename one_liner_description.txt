@@ -1,0 +1,1 @@
+PROJECT HALO: Hydrological Anomaly and Live Alert Observatory — An end-to-end system for detecting unusual behaviour in river-level time series using LSTM-autoencoder anomaly detection, with a data engineering pipeline, unsupervised model, and a live FastAPI/WebSocket dashboard.

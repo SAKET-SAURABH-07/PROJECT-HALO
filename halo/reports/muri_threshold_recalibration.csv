@@ -1,0 +1,3 @@
+station,regime,masked_dropout,n_normal_val_wins,tau,recall_pct,far_pct,auroc,auprc,n_alerts,n_test_windows,n_event_windows
+Muri,Before (all normal val windows),False,2736,0.139247,29.21,0.0,0.9753,0.8374,85,3079,291
+Muri,After (dropout 2024-08-02 16-19 masked from calibration),True,2685,0.017244,62.2,0.86,0.9753,0.8374,219,3079,291

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT HALO — River Telemetry & Anomaly Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="sky-backdrop" aria-hidden="true"></div>
+
+<div class="app-shell">
+
+    <!-- ══════════════════════════════════════════════════════════
+         TOP HEADER (MATCHES REFERENCE HEADER)
+    ══════════════════════════════════════════════════════════ -->
+    <header class="top-header">
+        <div class="header-title-wrap">
+            <h1 class="main-title">PROJECT HALO — RIVER TELEMETRY &amp; ANOMALY DASHBOARD</h1>
+            <span class="header-subtitle" id="header-station-sub">River Dee at Mar Lodge · CAMELS-GB Station 10002</span>
+        </div>
+
+        <div class="header-controls">
+            <div class="playback-pill-group">
+                <button class="play-ctrl-btn primary" id="btn-play" title="Start Live Replay">▶ Play</button>
+                <button class="play-ctrl-btn" id="btn-pause" title="Pause">⏸</button>
+                <button class="play-ctrl-btn" id="btn-step" title="Advance 1 Hour">+1h</button>
+                <button class="play-ctrl-btn" id="btn-reset" title="Reset to index 0">↺</button>
+                <div class="speed-pills" aria-label="Playback speed">
+                    <button class="speed-pill active" data-speed="1">1×</button>
+                    <button class="speed-pill" data-speed="2">2×</button>
+                    <button class="speed-pill" data-speed="5">5×</button>
+                    <button class="speed-pill" data-speed="10">10×</button>
+                </div>
+            </div>
+
+            <select class="header-dropdown" id="stream-select" aria-label="Select River Station Stream">
+                <optgroup label="CAMELS-GB (UK Dee)">
+                    <option value="event">CAMELS: Event #80 (High Water)</option>
+                    <option value="normal">CAMELS: Normal Flow</option>
+                    <option value="synthetic">CAMELS: Synthetic Faults</option>
+                    <option value="continuous">CAMELS: Continuous Test</option>
+                </optgroup>
+                <optgroup label="CWC India (Subarnarekha / Burhabalang)">
+                    <option value="cwc_adityapur">CWC: Adityapur (Subarnarekha)</option>
+                    <option value="cwc_ghatsila">CWC: Ghatsila (Subarnarekha)</option>
+                    <option value="cwc_rajghat">CWC: Rajghat (Subarnarekha)</option>
+                    <option value="cwc_gopiballavpur">CWC: Gopiballavpur (Subarnarekha)</option>
+                    <option value="cwc_jamshedpur">CWC: Jamshedpur (Subarnarekha)</option>
+                    <option value="cwc_muri">CWC: Muri (Subarnarekha)</option>
+                    <option value="cwc_jamsholaghat">CWC: Jamsholaghat (Subarnarekha)</option>
+                    <option value="cwc_govindpur">CWC: Govindpur (Burhabalang Tidal)</option>
+                </optgroup>
+            </select>
+
+            <div class="conn-pill" id="conn-badge">
+                <span class="live-dot" id="live-dot"></span>
+                <span class="live-label" id="conn-label">CONNECTING</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+         BENTO GRID (STRUCTURED DIRECTLY LIKE REFERENCE)
+    ══════════════════════════════════════════════════════════ -->
+    <main class="bento-grid">
+
+        <!-- ── TOP LEFT-TO-CENTER 4 KPIs + TOP-RIGHT STATUS CARD ── -->
+        <section class="row-top">
+            <div class="kpi-strip">
+
+                <!-- KPI 1: River Stage -->
+                <article class="glass-card kpi-card">
+                    <div class="card-head">
+                        <span class="card-title">Current River Stage</span>
+                        <button class="i-btn" data-tooltip="Latest observed river stage height in metres and 1-hour rate of change (Δh/h).">i</button>
+                    </div>
+                    <div class="kpi-main-row">
+                        <span class="kpi-big" id="gauge-num">0.36<span class="kpi-unit"> m</span></span>
+                        <span class="kpi-delta up" id="gauge-roc">▲ +0.00 m/h</span>
+                    </div>
+                    <div class="kpi-sub-row">
+                        <span class="kpi-sub-txt" id="kpi-stage-range">Scale 0.0–2.5 m</span>
+                        <span class="kpi-chip" id="kpi-stage-mean">Mean 0.36 m</span>
+                    </div>
+                </article>
+
+                <!-- KPI 2: Reconstruction MSE -->
+                <article class="glass-card kpi-card">
+                    <div class="card-head">
+                        <span class="card-title">Window MSE</span>
+                        <button class="i-btn" data-tooltip="LSTM-Autoencoder mean squared reconstruction error across the 48-hour window compared against threshold τ.">i</button>
+                    </div>
+                    <div class="kpi-main-row">
+                        <span class="kpi-big mono-num" id="mse-val">0.000042</span>
+                        <span class="kpi-delta neutral" id="ratio-val">0.02× τ</span>
+                    </div>
+                    <div class="kpi-sub-row">
+                        <span class="kpi-sub-txt">Calibrated τ (p99)</span>
+                        <span class="kpi-chip" id="tau-val">0.002362</span>
+                    </div>
+                </article>
+
+                <!-- KPI 3: Anomaly Index -->
+                <article class="glass-card kpi-card">
+                    <div class="card-head">
+                        <span class="card-title">Anomaly Index</span>
+                        <span class="warning-badge level-normal" id="warning-badge">
+                            <span class="warn-dot"></span>
+                            <span class="warn-txt" id="warn-txt">NORMAL</span>
+                        </span>
+                    </div>
+                    <div class="kpi-main-row">
+                        <span class="kpi-big mono-num" id="anomaly-num">0.024</span>
+                        <span class="kpi-delta neutral" id="kpi-anom-pct">Score &lt; 0.50</span>
+                    </div>
+                    <div class="kpi-bar-track">
+                        <div class="kpi-bar-fill" id="anomaly-bar" style="width: 2.4%"></div>
+                        <div class="kpi-tau-tick" id="tau-marker" style="left: 50%" title="Threshold τ = 0.50"></div>
+                    </div>
+                </article>
+
+                <!-- KPI 4: Benchmark Performance -->
+                <article class="glass-card kpi-card">
+                    <div class="card-head">
+                        <span class="card-title" id="kpi-perf-title">Model Benchmark</span>
+                        <button class="i-btn" data-tooltip="Verified evaluation AUROC and event recall for the currently selected dataset/station.">i</button>
+                    </div>
+                    <div class="kpi-main-row">
+                        <span class="kpi-big" id="kpi-auroc-val">1.000</span>
+                        <span class="kpi-delta up" id="kpi-recall-val">▲ 84.6% Recall</span>
+                    </div>
+                    <div class="kpi-sub-row">
+                        <span class="kpi-sub-txt" id="kpi-perf-sub">CAMELS W=48 Headline</span>
+                        <span class="kpi-chip" id="kpi-perf-tag">63.6K params</span>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Right Featured Card (mirrors Current Weather card) -->
+            <aside class="glass-card hero-status-card">
+                <div class="card-head">
+                    <span class="card-title">Live Stream Status</span>
+                    <span class="stream-badge" id="hydro-stream-label">EVENT #80</span>
+                </div>
+                <div class="hero-status-main">
+                    <div class="hero-icon-wrap" id="hero-weather-icon" aria-hidden="true">
+                        <!-- Clean wave/sky SVG icon -->
+                        <svg viewBox="0 0 64 48" fill="none">
+                            <circle cx="42" cy="14" r="9" fill="#fbbf24" opacity="0.9"/>
+                            <path d="M14 30h28a9 9 0 0 0 0-18 11 11 0 0 0-21-2A8 8 0 0 0 14 30Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+                            <path d="M6 39c6-3 12 3 18 0s12 3 18 0 12 3 16 0" stroke="#2b7bba" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M10 44c5-2.5 10 2.5 15 0s10 2.5 15 0 10 2.5 14 0" stroke="#5cb8e4" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="hero-metrics-right">
+                        <div class="hero-big-stage" id="hero-stage-big">0.36 m</div>
+                        <div class="hero-ts-line" id="hydro-ts">48/48h context</div>
+                    </div>
+                </div>
+                <div class="hero-mini-rows">
+                    <div class="hm-row">
+                        <span>48h Peak</span>
+                        <span class="hm-mid" id="hero-peak-val">0.36 m</span>
+                        <span class="hm-right" id="hero-progress-pct">0.0%</span>
+                    </div>
+                    <div class="hm-row">
+                        <span>Buffer</span>
+                        <span class="hm-mid">48 × 2</span>
+                        <span class="hm-right" id="hero-status-text">STOPPED</span>
+                    </div>
+                    <div class="hm-row diag-row">
+                        <span id="ai-diagnosis-text" title="">Nominal hydrological equilibrium.</span>
+                    </div>
+                </div>
+                <div class="hero-prog-track">
+                    <div class="hero-prog-fill" id="hydro-progress" style="width: 0%"></div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- ── MIDDLE-UPPER ROW: DONUT + LIVE HYDROGRAPH + POLAR ROSE ── -->
+        <section class="row-mid-top">
+
+            <!-- Card 1: Window Status Donut (mirrors Ship Traffic by Status) -->
+            <article class="glass-card card-donut">
+                <div class="card-head">
+                    <h2 class="card-title">Window Status Mix</h2>
+                    <button class="i-btn" data-tooltip="Distribution of squared reconstruction errors across the active 48-hour window relative to calibrated threshold τ.">i</button>
+                </div>
+                <div class="donut-layout">
+                    <div class="donut-canvas-wrap">
+                        <canvas id="donutCanvas"></canvas>
+                    </div>
+                    <div class="donut-legend">
+                        <div class="dl-row">
+                            <span class="dl-lbl"><i class="dot c-sage"></i>Normal</span>
+                            <span class="dl-pill c-sage-bg" id="cnt-normal">48</span>
+                        </div>
+                        <div class="dl-row">
+                            <span class="dl-lbl"><i class="dot c-sky"></i>Elevated</span>
+                            <span class="dl-pill c-sky-bg" id="cnt-elevated">0</span>
+                        </div>
+                        <div class="dl-row">
+                            <span class="dl-lbl"><i class="dot c-blue"></i>Warning</span>
+                            <span class="dl-pill c-blue-bg" id="cnt-warning">0</span>
+                        </div>
+                        <div class="dl-row">
+                            <span class="dl-lbl"><i class="dot c-red"></i>Critical</span>
+                            <span class="dl-pill c-red-bg" id="cnt-critical">0</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Card 2: LIVE HYDROGRAPH OVER TIME (mirrors Ship Traffic Over Time) -->
+            <article class="glass-card card-hydro">
+                <div class="card-head">
+                    <div>
+                        <h2 class="card-title" id="hydro-title">River Stage Over Time · River Dee at Mar Lodge</h2>
+                    </div>
+                    <div class="legend-inline">
+                        <span class="leg-item"><span class="leg-box blue"></span>Actual Stage (m)</span>
+                        <span class="leg-item"><span class="leg-line navy"></span>LSTM Reconstruction (m)</span>
+                    </div>
+                </div>
+                <div class="canvas-box hydro-box">
+                    <canvas id="hydroCanvas"></canvas>
+                </div>
+            </article>
+
+            <!-- Card 3: 48-Hour Anomaly Polar Rose (mirrors Weather Data compass rose) -->
+            <article class="glass-card card-rose">
+                <div class="card-head">
+                    <h2 class="card-title">48h Error Polar Rose</h2>
+                    <button class="i-btn" data-tooltip="Radial 12-sector polar chart splitting the 48-hour window into 4-hour blocks (clockwise from t-44h to NOW). Wedge radius = mean MSE/τ ratio.">i</button>
+                </div>
+                <div class="canvas-box rose-box">
+                    <canvas id="roseCanvas"></canvas>
+                </div>
+                <div class="rose-legend">
+                    <span><i class="sw s1"></i>&lt; 0.25τ</span>
+                    <span><i class="sw s2"></i>&lt; 0.50τ</span>
+                    <span><i class="sw s3"></i>&lt; 1.00τ</span>
+                    <span><i class="sw s4"></i>≥ 1.00τ</span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ── MIDDLE-LOWER ROW: FAULT INJECTION + RESIDUAL SPECTRUM + TAU SWEEP ── -->
+        <section class="row-mid-bot">
+
+            <!-- Card 1: Interactive Fault Injection (mirrors Berth Utilization bars) -->
+            <article class="glass-card card-inject">
+                <div class="card-head">
+                    <h2 class="card-title">Synthetic Fault Injection</h2>
+                    <button class="i-btn" data-tooltip="Click any row to inject a live synthetic sensor or flood fault directly into the active replay stream.">i</button>
+                </div>
+                <div class="bar-list">
+                    <button class="bar-row inj-btn" data-fault="spike" title="Inject +0.85m spike">
+                        <span class="bl-name">Spike</span>
+                        <div class="bl-track">
+                            <div class="bl-fill" style="width: 85%"></div>
+                            <span class="bl-icon">⚡</span>
+                        </div>
+                        <span class="bl-val">+0.85 m</span>
+                    </button>
+                    <button class="bar-row inj-btn" data-fault="rapid_rise" title="Inject +0.60m ramp over 4h">
+                        <span class="bl-name">Rapid Rise</span>
+                        <div class="bl-track">
+                            <div class="bl-fill" style="width: 68%"></div>
+                            <span class="bl-icon">↗</span>
+                        </div>
+                        <span class="bl-val">+0.60 m</span>
+                    </button>
+                    <button class="bar-row inj-btn" data-fault="level_shift" title="Inject +0.50m shift for 12h">
+                        <span class="bl-name">Level Shift</span>
+                        <div class="bl-track">
+                            <div class="bl-fill" style="width: 55%"></div>
+                            <span class="bl-icon">▬</span>
+                        </div>
+                        <span class="bl-val">+0.50 m</span>
+                    </button>
+                    <button class="bar-row inj-btn" data-fault="flatline" title="Freeze sensor for 8h">
+                        <span class="bl-name">Flatline</span>
+                        <div class="bl-track">
+                            <div class="bl-fill" style="width: 45%"></div>
+                            <span class="bl-icon">═</span>
+                        </div>
+                        <span class="bl-val">Freeze 8h</span>
+                    </button>
+                </div>
+                <div class="stage-bar-note">
+                    <span>Active Range Fill:</span>
+                    <div class="mini-stage-track"><div class="gauge-fill" id="gauge-fill" style="width: 14%"></div></div>
+                    <span id="gauge-min-lbl" class="mono-sm">0.0</span>–<span id="gauge-max-lbl" class="mono-sm">2.5m</span>
+                </div>
+            </article>
+
+            <!-- Card 2: 48-Hour Residual Spectrum & Anomaly Trend (mirrors Cargo Volume to Turnaround Time) -->
+            <article class="glass-card card-spectrum">
+                <div class="card-head">
+                    <h2 class="card-title">48-Hour Residual Error &amp; Anomaly Index</h2>
+                    <div class="legend-inline">
+                        <span class="leg-item"><span class="leg-box sky"></span>Hourly Residual MSE</span>
+                        <span class="leg-item"><span class="leg-line amber-dash"></span>Threshold τ</span>
+                    </div>
+                </div>
+                <div class="canvas-box spectrum-box">
+                    <canvas id="spectrumCanvas"></canvas>
+                </div>
+            </article>
+
+            <!-- Card 3: Threshold Calibration + Live Sparkline (mirrors right Cargo Volume list) -->
+            <article class="glass-card card-tau">
+                <div class="card-head">
+                    <h2 class="card-title">Threshold Calibration &amp; Trend</h2>
+                    <button class="i-btn" data-tooltip="Station 10002 validation percentiles alongside real-time Anomaly Index sparkline.">i</button>
+                </div>
+                <div class="tau-pills-list">
+                    <div class="tau-list-row active">
+                        <span class="tl-badge p1">p99</span>
+                        <span class="tl-name">Active Target</span>
+                        <span class="tl-pill" id="tau-p99-lbl">0.00236</span>
+                    </div>
+                    <div class="tau-list-row">
+                        <span class="tl-badge p2">p99.5</span>
+                        <span class="tl-name">Conservative</span>
+                        <span class="tl-pill">0.00356</span>
+                    </div>
+                    <div class="tau-list-row">
+                        <span class="tl-badge p3">p99.9</span>
+                        <span class="tl-name">Extreme Only</span>
+                        <span class="tl-pill">0.00976</span>
+                    </div>
+                </div>
+                <div class="spark-label-row">
+                    <span>Anomaly Score History (40 frames)</span>
+                </div>
+                <div class="canvas-box spark-box">
+                    <canvas id="anomalySparkCanvas"></canvas>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ── BOTTOM ROW: PHASE 2 DETECTION + CWC STATION LEADERBOARD + TELEMETRY LOG / TRAINING ── -->
+        <section class="row-bot">
+
+            <!-- Bottom Left: Phase 2 Detection by Anomaly Type (mirrors Delivery by Vessel Type) -->
+            <article class="glass-card card-phase2">
+                <div class="card-head">
+                    <h2 class="card-title">Phase 2 Detection Performance (W=48)</h2>
+                    <button class="i-btn" data-tooltip="CAMELS-GB Station 10002 test-set AUROC across synthetic anomaly categories.">i</button>
+                </div>
+                <div class="vessel-style-list">
+                    <div class="vs-row">
+                        <span class="vs-name">Spike</span>
+                        <div class="vs-bar-bg"><div class="vs-bar-fill" style="width: 100%">100%</div></div>
+                        <span class="vs-score">1.000 <small>HEADLINE</small></span>
+                    </div>
+                    <div class="vs-row">
+                        <span class="vs-name">Rapid Rise</span>
+                        <div class="vs-bar-bg"><div class="vs-bar-fill" style="width: 100%">100%</div></div>
+                        <span class="vs-score">1.000 <small>HEADLINE</small></span>
+                    </div>
+                    <div class="vs-row">
+                        <span class="vs-name">Level Shift</span>
+                        <div class="vs-bar-bg"><div class="vs-bar-fill" style="width: 100%">100%</div></div>
+                        <span class="vs-score">1.000 <small>HEADLINE</small></span>
+                    </div>
+                    <div class="vs-row">
+                        <span class="vs-name">Flat High</span>
+                        <div class="vs-bar-bg"><div class="vs-bar-fill mid" style="width: 94.5%">94.5%</div></div>
+                        <span class="vs-score">0.945 <small>HARD</small></span>
+                    </div>
+                    <div class="vs-row">
+                        <span class="vs-name">Flatline</span>
+                        <div class="vs-bar-bg"><div class="vs-bar-fill low" style="width: 66.6%">66.6%</div></div>
+                        <span class="vs-score">0.666 <small>HARD</small></span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bottom Center: CWC India 7-Station AUROC Leaderboard (mirrors Countries of Origin) -->
+            <article class="glass-card card-cwc-rank">
+                <div class="card-head">
+                    <h2 class="card-title">CWC India Stations · Mode B 2025 AUROC</h2>
+                    <span class="rank-sub-pill">7 Headline Stations (0.15 m)</span>
+                </div>
+                <div class="rank-list" id="cwc-rank-list">
+                    <div class="rk-row" data-stream="cwc_jamsholaghat">
+                        <span class="rk-dot"></span>
+                        <span class="rk-name">Jamsholaghat</span>
+                        <div class="rk-track"><div class="rk-fill dark" style="width: 99.9%"><span class="rk-in">0.999</span></div></div>
+                        <span class="rk-pct">100% rec</span>
+                    </div>
+                    <div class="rk-row" data-stream="cwc_adityapur">
+                        <span class="rk-dot"></span>
+                        <span class="rk-name">Adityapur</span>
+                        <div class="rk-track"><div class="rk-fill blue" style="width: 99.7%"><span class="rk-in">0.997</span></div></div>
+                        <span class="rk-pct">72.5% rec</span>
+                    </div>
+                    <div class="rk-row" data-stream="cwc_jamshedpur">
+                        <span class="rk-dot"></span>
+                        <span class="rk-name">Jamshedpur</span>
+                        <div class="rk-track"><div class="rk-fill blue" style="width: 99.4%"><span class="rk-in">0.994</span></div></div>
+                        <span class="rk-pct">79.3% rec</span>
+                    </div>
+                    <div class="rk-row" data-stream="cwc_rajghat">
+                        <span class="rk-dot"></span>
+                        <span class="rk-name">Rajghat</span>
+                        <div class="rk-track"><div class="rk-fill sky" style="width: 99.1%"><span class="rk-in">0.991</span></div></div>
+                        <span class="rk-pct">90.5% rec</span>
+                    </div>
+                    <div class="rk-row" data-stream="cwc_muri">
+                        <span class="rk-dot"></span>
+                        <span class="rk-name">Muri</span>
+                        <div class="rk-track"><div class="rk-fill sky" style="width: 97.5%"><span class="rk-in">0.975</span></div></div>
+                        <span class="rk-pct">62.2%*</span>
+                    </div>
+                    <div class="rk-row" data-stream="cwc_ghatsila">
+                        <span class="rk-dot"></span>
+                        <span class="rk-name">Ghatsila</span>
+                        <div class="rk-track"><div class="rk-fill light" style="width: 97.0%"><span class="rk-in">0.970</span></div></div>
+                        <span class="rk-pct">70.5% rec</span>
+                    </div>
+                    <div class="rk-row" data-stream="cwc_gopiballavpur">
+                        <span class="rk-dot amber"></span>
+                        <span class="rk-name">Gopiballavpur</span>
+                        <div class="rk-track"><div class="rk-fill gold" style="width: 92.2%"><span class="rk-in">0.922</span></div></div>
+                        <span class="rk-pct">drift</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bottom Right: Telemetry Log / Training Loss Switcher Card (mirrors Delivery by Location card) -->
+            <article class="glass-card card-log-train">
+                <div class="card-head">
+                    <h2 class="card-title" id="bot-right-title">Live Telemetry Log</h2>
+                    <div class="mini-tabs">
+                        <button class="mini-tab active" data-pane="log">Event Log</button>
+                        <button class="mini-tab" data-pane="train">Training Loss</button>
+                        <button class="mini-tab" data-pane="arch">Model</button>
+                    </div>
+                </div>
+
+                <!-- Pane 1: Live Event Log -->
+                <div class="bot-pane active" id="pane-log">
+                    <div class="log-meta-bar">
+                        <span id="log-count">0004 ENTRIES</span>
+                        <span>Real-time inference frames</span>
+                    </div>
+                    <div class="log-scroll" id="log-scroll">
+                        <div class="log-list" id="log-list">
+                            <div class="log-row"><span class="log-t">BOOT</span><span class="log-s ok">OK</span><span class="log-m">W48 LSTM-AE loaded · val_loss=0.000144</span></div>
+                            <div class="log-row"><span class="log-t">BOOT</span><span class="log-s ok">OK</span><span class="log-m">Scaler μ=0.5361 σ=0.1870 (CAMELS 10002)</span></div>
+                            <div class="log-row"><span class="log-t">BOOT</span><span class="log-s ok">OK</span><span class="log-m">τ calibrated at p99 = 0.002362</span></div>
+                            <div class="log-row"><span class="log-t">BOOT</span><span class="log-s ok">OK</span><span class="log-m">Ready · Stream: Event #80</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pane 2: 50-Epoch Training History -->
+                <div class="bot-pane" id="pane-train">
+                    <div class="log-meta-bar">
+                        <span>50 Epochs · Cosine LR</span>
+                        <span>Best Val Loss: 0.000144</span>
+                    </div>
+                    <div class="canvas-box train-box">
+                        <canvas id="trainingCanvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Pane 3: Architecture Diagram -->
+                <div class="bot-pane" id="pane-arch">
+                    <div class="log-meta-bar">
+                        <span>63,618 Weights · W=48</span>
+                        <span>Latent Z = 32</span>
+                    </div>
+                    <div class="canvas-box arch-box">
+                        <canvas id="archCanvas"></canvas>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+
+    <!-- ── BOTTOM FOOTER BAR (MATCHES REFERENCE FOOTER) ── -->
+    <footer class="bottom-footer">
+        <div class="footer-left-btns">
+            <button class="foot-icon-btn" id="foot-reset" title="Reset Replay">↺</button>
+            <button class="foot-icon-btn" id="foot-step" title="Step +1 Hour">+1</button>
+            <button class="foot-icon-btn" id="foot-train" title="View Training Curve">📈</button>
+        </div>
+        <div class="footer-center-text" id="footer-update-txt">
+            ⏱ LSTM-AE W=48 · Ready for live telemetry replay
+        </div>
+        <div class="footer-right-note">
+            <span>*Muri Mode B uses dropout-masked recalibrated τ = 0.017244</span>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Alert Toast Banner -->
+<div class="alert-banner" id="alert-banner" role="alert">
+    <span class="alert-icon">⚠</span>
+    <div class="alert-body">
+        <strong id="alert-title">ANOMALY DETECTED</strong>
+        <span id="alert-desc">Window MSE exceeded threshold τ</span>
+    </div>
+    <button class="alert-ack" id="alert-ack">Dismiss</button>
+</div>
+
+<!-- Tooltip Container -->
+<div class="tooltip-box" id="tooltip-box"></div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>

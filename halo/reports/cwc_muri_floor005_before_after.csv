@@ -1,0 +1,4 @@
+Regime,Tau_Before_015,Tau_After_005,Recall_Before_015,Recall_After_005,FAR_Before_015,FAR_After_005,AUROC_Before_015,AUROC_After_005,AUPRC_Before_015,AUPRC_After_005
+"Mode A (Full Record, local tau)",0.017866,0.015564,24.44,23.31,1.01,1.01,0.9325,0.9328,0.3259,0.3355
+"Mode A (2025 Test Slice, local tau)",0.017866,0.015564,28.18,20.96,0.11,0.15,0.9723,0.9707,0.8422,0.8095
+"Mode B (Fine-Tuned, 2025 Test Slice)",0.139247,0.016618,29.21,64.6,0.0,0.93,0.9753,0.9755,0.8374,0.8304

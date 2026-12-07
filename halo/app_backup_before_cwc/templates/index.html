@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT HALO — Hydrological Anomaly Learning Observatory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════════════ -->
+<header class="site-header">
+    <div class="header-left">
+        <div class="halo-logo">
+            <svg viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="8" stroke="#00f0ff" stroke-width="2"/>
+                <ellipse cx="18" cy="18" rx="17" ry="6" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <circle cx="18" cy="18" r="2.5" fill="#00f0ff"/>
+                <circle cx="35" cy="18" r="2" fill="#ffffff"/>
+            </svg>
+        </div>
+        <div class="header-titles">
+            <h1 class="site-title">PROJECT HALO</h1>
+            <span class="site-sub">HYDROLOGICAL ANOMALY LEARNING OBSERVATORY · CAMELS-GB · STATION 10002</span>
+        </div>
+    </div>
+    <div class="header-center">
+        <div class="header-metric-pill">
+            <span class="hm-label">MODEL</span>
+            <span class="hm-val">LSTM-AE W=48 · 63,618 params</span>
+        </div>
+        <div class="header-metric-pill">
+            <span class="hm-label">BEST VAL LOSS</span>
+            <span class="hm-val cyan">0.000144</span>
+        </div>
+        <div class="header-metric-pill">
+            <span class="hm-label">AUROC HEADLINE</span>
+            <span class="hm-val green">1.000</span>
+        </div>
+        <div class="header-metric-pill">
+            <span class="hm-label">EVENT RECALL</span>
+            <span class="hm-val green">84.6% (22/26)</span>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="live-pulse-badge" id="conn-badge">
+            <span class="live-dot" id="live-dot"></span>
+            <span class="live-label" id="conn-label">CONNECTING</span>
+        </div>
+    </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN GRID
+══════════════════════════════════════════════════════════════ -->
+<main class="main-grid">
+
+    <!-- ─────────────────────────────────────────────────────
+         COL A: LEFT PANELS
+    ───────────────────────────────────────────────────────── -->
+    <div class="col-a">
+
+        <!-- A1: MODEL ARCHITECTURE -->
+        <div class="panel" id="panel-arch">
+            <div class="panel-header">
+                <span class="panel-title">MODEL ARCHITECTURE</span>
+                <button class="i-btn" data-tooltip="HALO's LSTM Autoencoder trained on CAMELS-GB Station 10002. Encoder compresses 48-step river windows into a 32-dim latent vector; decoder reconstructs them. Anomaly score = mean reconstruction error (MSE) over the window.">i</button>
+            </div>
+            <canvas id="archCanvas"></canvas>
+        </div>
+
+        <!-- A2: TRAINING CURVES (real from checkpoint) -->
+        <div class="panel" id="panel-training">
+            <div class="panel-header">
+                <span class="panel-title">TRAINING HISTORY · W=48 · 50 EPOCHS</span>
+                <button class="i-btn" data-tooltip="Actual train/val loss from checkpoints/W48/checkpoint_best.pt loaded at startup. Cosine LR decay from 1e-3 → 1e-5. Best val loss 0.000144 at epoch 50. No early stopping applied.">i</button>
+            </div>
+            <div class="chart-legend-row">
+                <span class="leg-item"><span class="leg-dot cyan"></span>Train Loss</span>
+                <span class="leg-item"><span class="leg-dot amber"></span>Val Loss</span>
+                <span class="leg-item"><span class="leg-dot dim-line"></span>Learning Rate</span>
+            </div>
+            <canvas id="trainingCanvas"></canvas>
+        </div>
+
+        <!-- A3: ABLATION COMPARISON -->
+        <div class="panel" id="panel-ablation">
+            <div class="panel-header">
+                <span class="panel-title">ABLATION STUDY · AUROC</span>
+                <button class="i-btn" data-tooltip="Phase 2 ablation results from reports/phase2/ablation_comparison_table.csv. Five model variants compared on headline anomaly types (spike, rapid_rise, level_shift) and hard types (flatline, flat_high). Station 10002 test set.">i</button>
+            </div>
+            <canvas id="ablationCanvas"></canvas>
+        </div>
+
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────
+         COL B: CENTRAL CONSOLE
+    ───────────────────────────────────────────────────────── -->
+    <div class="col-b">
+
+        <!-- B1: LIVE HYDROGRAPH -->
+        <div class="panel panel-hydrograph" id="panel-hydro">
+            <div class="panel-header">
+                <div class="ph-left">
+                    <span class="panel-title">LIVE HYDROGRAPH · RIVER DEE AT MAR LODGE</span>
+                    <span class="panel-sub" id="hydro-stream-label">REPLAY: EVENT #80 (HIGH WATER)</span>
+                </div>
+                <div class="ph-right">
+                    <div class="replay-controls">
+                        <button class="ctrl-btn play" id="btn-play" title="Play">▶</button>
+                        <button class="ctrl-btn" id="btn-pause" title="Pause">⏸</button>
+                        <button class="ctrl-btn" id="btn-reset" title="Reset">⏹</button>
+                        <select class="ctrl-select" id="stream-select">
+                            <optgroup label="CAMELS-GB (UK Dee)">
+                                <option value="event">Event #80 (High Water)</option>
+                                <option value="normal">Normal Flow</option>
+                                <option value="synthetic">Synthetic Faults</option>
+                                <option value="continuous">Continuous Test</option>
+                            </optgroup>
+                            <optgroup label="CWC India (Subarnarekha / Burhabalang)">
+                                <option value="cwc_adityapur">CWC: Adityapur (Subarnarekha)</option>
+                                <option value="cwc_ghatsila">CWC: Ghatsila (Subarnarekha)</option>
+                                <option value="cwc_rajghat">CWC: Rajghat (Subarnarekha)</option>
+                                <option value="cwc_gopiballavpur">CWC: Gopiballavpur (Subarnarekha)</option>
+                                <option value="cwc_jamshedpur">CWC: Jamshedpur (Subarnarekha)</option>
+                                <option value="cwc_muri">CWC: Muri (Subarnarekha)</option>
+                                <option value="cwc_jamsholaghat">CWC: Jamsholaghat (Subarnarekha)</option>
+                                <option value="cwc_govindpur">CWC: Govindpur (Burhabalang Tidal)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <button class="i-btn" data-tooltip="Actual stage readings from data/replay/replay_event.csv (Station 10002, River Dee). Cyan = real water level (m). Amber dashed = LSTM reconstruction from the same window. Gap between lines = model residual.">i</button>
+                </div>
+            </div>
+            <!-- Progress bar -->
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="hydro-progress"></div>
+                <span class="progress-label" id="hydro-ts">—</span>
+            </div>
+            <div class="hydro-y-labels">
+                <span>2.5</span><span>1.9</span><span>1.3</span><span>0.7</span><span>0.1</span>
+            </div>
+            <canvas id="hydroCanvas"></canvas>
+            <div class="hydro-x-labels">
+                <span>t-47h</span><span>t-35h</span><span>t-23h</span><span>t-11h</span><span>NOW</span>
+            </div>
+        </div>
+
+        <!-- B2: ANOMALY ANALYTICS ROW -->
+        <div class="analytics-row">
+
+            <!-- Stage Gauge -->
+            <div class="panel panel-gauge" id="panel-gauge">
+                <div class="panel-header">
+                    <span class="panel-title">RIVER STAGE</span>
+                    <button class="i-btn" data-tooltip="Current water level in metres from the replay stream. The tube fills proportionally to the 0–2.5m observed range (Station 10002 test period). Colour shifts: cyan=normal, amber=moderate, red=critical.">i</button>
+                </div>
+                <div class="gauge-num" id="gauge-num">0.36<span class="gauge-unit">m</span></div>
+                <div class="gauge-roc" id="gauge-roc">Δ +0.00 m/h</div>
+                <div class="gauge-tube-wrap">
+                    <div class="gauge-marks">
+                        <span>2.5</span><span>2.0</span><span>1.5</span><span>1.0</span><span>0.5</span><span>0.0</span>
+                    </div>
+                    <div class="gauge-tube">
+                        <div class="gauge-fill" id="gauge-fill" style="height:14%"></div>
+                        <div class="gauge-bulb"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anomaly Score -->
+            <div class="panel panel-anomaly" id="panel-anomaly">
+                <div class="panel-header">
+                    <span class="panel-title">ANOMALY INDEX</span>
+                    <button class="i-btn" data-tooltip="Real-time output of the LSTM-AE. Score = sigmoid((MSE/τ − 1) × 3.5), where τ = 0.002362 (p99 of validation normal windows). Score > 0.5 means MSE exceeded the calibrated threshold. All values come from live PyTorch inference.">i</button>
+                </div>
+                <div class="anomaly-num-row">
+                    <span class="anomaly-num" id="anomaly-num">0.024</span>
+                    <div class="warning-badge level-normal" id="warning-badge">
+                        <span class="warn-dot"></span>
+                        <span class="warn-txt" id="warn-txt">NORMAL</span>
+                    </div>
+                </div>
+                <div class="anomaly-bar-track">
+                    <div class="anomaly-bar-fill" id="anomaly-bar" style="width:2.4%"></div>
+                    <div class="tau-marker" id="tau-marker" style="left:50%">τ</div>
+                </div>
+                <canvas id="anomalySparkCanvas"></canvas>
+                <div class="mse-row">
+                    <span class="mse-label">RAW MSE</span>
+                    <span class="mse-val" id="mse-val">0.000042</span>
+                    <span class="mse-label">τ p99</span>
+                    <span class="mse-val cyan" id="tau-val">0.002362</span>
+                    <span class="mse-label">RATIO</span>
+                    <span class="mse-val" id="ratio-val">0.018×</span>
+                </div>
+            </div>
+
+            <!-- MSE Spectrum Bars -->
+            <div class="panel panel-spectrum" id="panel-spectrum">
+                <div class="panel-header">
+                    <span class="panel-title">RESIDUAL SPECTRUM</span>
+                    <button class="i-btn" data-tooltip="Per-timestep squared error across the 48-step window. Each bar = one hour of reconstruction error from the LSTM decoder. Taller / redder bars indicate time-steps the model struggled to reconstruct — the signature of an anomaly.">i</button>
+                </div>
+                <canvas id="spectrumCanvas"></canvas>
+                <div class="spectrum-footer">
+                    <span class="sf-label">WINDOW POSITION  →  t-47h … NOW</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- B3: EVENT LOG TERMINAL -->
+        <div class="panel panel-log" id="panel-log">
+            <div class="panel-header">
+                <span class="panel-title">TELEMETRY EVENT LOG</span>
+                <span class="log-count" id="log-count">0004 ENTRIES</span>
+                <button class="i-btn" data-tooltip="Live rolling log of inference frames, anomaly detections, fault injections, and stream switches. Each entry carries a real timestamp from the replay CSV, the LSTM MSE, and the computed warning level.">i</button>
+            </div>
+            <div class="log-scroll" id="log-scroll">
+                <div class="log-list" id="log-list">
+                    <div class="log-row"><span class="log-t">BOOT</span><span class="log-s ok">OK</span><span class="log-m">W48 LSTM-AE checkpoint loaded · val_loss=0.000144 · epoch=50</span></div>
+                    <div class="log-row"><span class="log-t">BOOT</span><span class="log-s ok">OK</span><span class="log-m">Scaler loaded · μ=0.5361 σ=0.1870 (Station 10002)</span></div>
+                    <div class="log-row"><span class="log-t">BOOT</span><span class="log-s ok">OK</span><span class="log-m">τ calibrated at p99 = 0.002362 · false episodes ≈ 5/yr</span></div>
+                    <div class="log-row"><span class="log-t">BOOT</span><span class="log-s ok">OK</span><span class="log-m">Replay buffer loaded · Event #80 · 720 hours</span></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────
+         COL C: RIGHT PANELS
+    ───────────────────────────────────────────────────────── -->
+    <div class="col-c">
+
+        <!-- C1: FAULT INJECTION -->
+        <div class="panel" id="panel-inject">
+            <div class="panel-header">
+                <span class="panel-title">SYNTHETIC FAULT INJECTION</span>
+                <button class="i-btn" data-tooltip="Injects synthetic anomalies into the live stream using the same injection logic as the Phase 2 test sets (data/windows/station_10002_test_synthetic_W48.npz). Watch the anomaly index spike in real time.">i</button>
+            </div>
+            <div class="inject-grid">
+                <button class="inj-btn" data-fault="spike">
+                    <span class="inj-icon">↑</span>
+                    <span class="inj-name">SPIKE</span>
+                    <span class="inj-desc">+0.85 m impulse</span>
+                </button>
+                <button class="inj-btn" data-fault="rapid_rise">
+                    <span class="inj-icon">⟋</span>
+                    <span class="inj-name">RAPID RISE</span>
+                    <span class="inj-desc">+0.60 m over 4 h</span>
+                </button>
+                <button class="inj-btn" data-fault="level_shift">
+                    <span class="inj-icon">—</span>
+                    <span class="inj-name">LEVEL SHIFT</span>
+                    <span class="inj-desc">+0.50 m for 12 h</span>
+                </button>
+                <button class="inj-btn" data-fault="flatline">
+                    <span class="inj-icon">≡</span>
+                    <span class="inj-name">FLATLINE</span>
+                    <span class="inj-desc">Sensor freeze 8 h</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- C2: DETECTION PERFORMANCE (real phase2 results) -->
+        <div class="panel" id="panel-perf">
+            <div class="panel-header">
+                <span class="panel-title">DETECTION PERFORMANCE · W=48</span>
+                <button class="i-btn" data-tooltip="Phase 2 results from reports/phase2/synthetic_detection_all.csv. Headline set = spike, rapid_rise, level_shift. Hard set = flatline, flat_high. Station 10002 test, τ = p99 of validation normal windows.">i</button>
+            </div>
+            <table class="perf-table">
+                <thead>
+                    <tr><th>ANOMALY TYPE</th><th>AUROC</th><th>SET</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Spike</td><td class="auroc-cell" data-v="1.000">1.000</td><td><span class="set-pill headline">HEADLINE</span></td></tr>
+                    <tr><td>Rapid Rise</td><td class="auroc-cell" data-v="1.000">1.000</td><td><span class="set-pill headline">HEADLINE</span></td></tr>
+                    <tr><td>Level Shift</td><td class="auroc-cell" data-v="1.000">1.000</td><td><span class="set-pill headline">HEADLINE</span></td></tr>
+                    <tr><td>Flat High</td><td class="auroc-cell" data-v="0.945">0.945</td><td><span class="set-pill hard">HARD</span></td></tr>
+                    <tr><td>Flatline</td><td class="auroc-cell" data-v="0.666">0.666</td><td><span class="set-pill hard">HARD</span></td></tr>
+                </tbody>
+            </table>
+            <div class="perf-mini-bars" id="perf-bars">
+                <!-- drawn by JS as canvas bars -->
+            </div>
+            <div class="perf-footer-row">
+                <div class="pf-metric">
+                    <span class="pf-label">EVENT RECALL</span>
+                    <span class="pf-val green">22 / 26</span>
+                </div>
+                <div class="pf-metric">
+                    <span class="pf-label">MEDIAN LEAD TIME</span>
+                    <span class="pf-val cyan">13 h</span>
+                </div>
+                <div class="pf-metric">
+                    <span class="pf-label">FALSE EPS / YR</span>
+                    <span class="pf-val amber">≈ 5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- C3: THRESHOLD CALIBRATION (real from phase2) -->
+        <div class="panel" id="panel-tau">
+            <div class="panel-header">
+                <span class="panel-title">THRESHOLD CALIBRATION · τ SWEEP</span>
+                <button class="i-btn" data-tooltip="From reports/phase2/threshold_calibration_w48.csv. Computed on Station 10002 validation normal windows only (no test data touched). τ at p99 gives ≈5 false episodes/year. The active threshold τ=0.002362 is marked on the anomaly index bar.">i</button>
+            </div>
+            <canvas id="tauCanvas"></canvas>
+            <div class="tau-table">
+                <div class="tau-row header"><span>PERCENTILE</span><span>τ VALUE</span><span>FALSE EPS/YR</span></div>
+                <div class="tau-row active"><span>p99 ✓</span><span class="cyan">0.002362</span><span>≈ 5.0</span></div>
+                <div class="tau-row"><span>p99.5</span><span>0.003557</span><span>≈ 3.3</span></div>
+                <div class="tau-row"><span>p99.9</span><span>0.009762</span><span>≈ 0.5</span></div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- Critical Alert Banner -->
+<div class="alert-banner" id="alert-banner">
+    <span class="alert-icon">⚠</span>
+    <div class="alert-body">
+        <strong id="alert-title">ANOMALY DETECTED</strong>
+        <span id="alert-desc">MSE exceeded τ threshold</span>
+    </div>
+    <button class="alert-ack" id="alert-ack">ACK</button>
+</div>
+
+<!-- Tooltip Container -->
+<div class="tooltip-box" id="tooltip-box"></div>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
