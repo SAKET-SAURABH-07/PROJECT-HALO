@@ -2,7 +2,6 @@
 PROJECT HALO - CWC (India) River Water Level Preprocessing Pipeline
 ===================================================================
 Script: preprocess_cwc.py
-Author: Saket / Project HALO
 Description:
     Ingests raw Central Water Commission (CWC) hourly river water level telemetry
     for 19 stations in the Subarnarekha and Burhabalang river basins (2021-2025).

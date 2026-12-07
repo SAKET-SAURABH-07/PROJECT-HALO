@@ -2,7 +2,6 @@
 PROJECT HALO - CWC (India) River Evaluation Pipeline
 =====================================================
 Script: eval_cwc_complete.py
-Author: Saket / Project HALO
 
 Evaluates the trained LSTM-Autoencoder (W=48) on CWC Indian river stations across two distinct regimes:
   - Mode A (Zero-Shot Transfer): Robust median/IQR normalization mapping station normal flow to
